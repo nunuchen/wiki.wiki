@@ -48,8 +48,6 @@ services:
     image: redis:latest
     ports:
       - "6379:6379"
-------------------------------------
-services:
 
   redmine:
     image: redmine
