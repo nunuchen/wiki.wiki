@@ -31,11 +31,12 @@ Dockerfile 和 Docker Compose 的差異是？
 
 所謂的 Image，就是生產 Container 的模版，你可以從 Docker Hub 官方下載或是根據官方的 Image 自己加工後打包成 Image 或是完全自己使用 Dockerfile 描述 Image 內容來製作 Image。而 Container 則是透過 Image 產生隔離的執行環境，稱之為 Container，也就是我們一般用來提供 microservice 的最小單位。
 
+
+
 <pre>
 # 這是一個創建 ubuntu 並安裝 nginx 的 image
 FROM ubuntu:16.04 # 從 Docker hub 下載基礎的 image，可能是作業系統環境或是程式語言環境，這邊是 ubuntu 16.04
 MAINTAINER demo@gmail.com # 維護者
-
 RUN apt-get update # 執行 CMD 指令跑的指令，更新 apt 套件包資訊
 RUN apt-get install –y nginx # 執行 CMD 指令跑的指令，安裝 nginx
 CMD ["echo", "Nginx Image created"]
