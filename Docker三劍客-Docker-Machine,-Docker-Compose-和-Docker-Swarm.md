@@ -24,7 +24,7 @@ services: # services 關鍵字後面列出 web, redis 兩項專案中的服務
       - redis # 連結到 redis，讓兩個 container 可以互通網路
   redis:
     image: redis # 從 redis image build 出 container
-</-pre>
+</pre>
 
 Dockerfile 和 Docker Compose 的差異是？
 在了解到 Docker Compose 主要是用來描述 Service 之間的相依性和調度方式後，我們來看看同樣初學者會比較容易搞混的觀念：Dockerfile。事實上 Dockerfile 是用來描述映像檔（image）的文件。
