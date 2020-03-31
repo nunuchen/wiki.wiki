@@ -25,32 +25,38 @@ Docker 容器架構
 在開始使用 Docker 之前，請先在系統上安裝 Docker 的環境，大部分的作業系統 Docker 都有直接支援，這裡示範在 Ubuntu Linux 中的安裝步驟，若使用 CentOS Linux 的人可參考 CentOS Linux 安裝 Docker 的教學，或是 Docker 官方的文件。
 
 首先移除舊版的 Docker 套件，官方的建議指令是：
-
+<pre>
 sudo apt-get remove docker docker-engine
+</pre>
 我自己的 Ubuntu Linux 中舊版的 Docker 套件是 docker.io：
-
+<pre>
 sudo apt-get remove docker.io
+</pre>
 安裝 linux-image-extra-* 套件，讓 Docker 可以使用 aufs 儲存驅動程式：
-
+<pre>
 sudo apt-get install \
     linux-image-extra-$(uname -r) \
     linux-image-extra-virtual
+</pre>
 安裝基本套件：
-
+<pre>
 sudo apt-get install \
   apt-transport-https \
   ca-certificates \
   curl \
   software-properties-common
+</pre>
 加入 Docker 的 GPG 金鑰：
-
+<pre>
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+</pre>
 加入 Docker 套件庫：
-
+<pre>
 sudo add-apt-repository \
   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
   $(lsb_release -cs) \
   stable"
+</pre>
 更新套件庫：
 <pre>
 sudo apt-get update
