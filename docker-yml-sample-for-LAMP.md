@@ -1,3 +1,4 @@
+<pre>
 `version: "3"`
 
 `services:`
@@ -47,3 +48,4 @@
     `image: redis:latest`
     `ports:`
       `- "6379:6379"`
+</pre>
