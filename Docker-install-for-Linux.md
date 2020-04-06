@@ -118,7 +118,7 @@ $ apt-cache madison docker-ce
 
 b。使用第二列中的版本字符串安裝特定版本，例如5:18.09.1~3-0~ubuntu-xenial。
 <pre>
-$ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
+$ sudo apt-get install docker-ce=5:19.03.8~3-0~ubuntu-bionic docker-ce-cli=5:19.03.8~3-0~ubuntu-bionic containerd.io
 </pre>
 通過運行hello-world 映像來驗證是否正確安裝了Docker Engine-Community 。
 <pre>
