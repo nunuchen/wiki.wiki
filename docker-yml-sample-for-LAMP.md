@@ -1,69 +1,13 @@
+使用基本 Docker 指令建立 PHP + Apache 環境
+
+建立並執行 container
+接著使用 docker run 指令來建立並執行 container，下面是參數說明：
+
+--name my-php-apache：設定 container 名稱為 my-php-apache
+-d：container 在背景執行
+-p 8000:80：指定一個 port，host 對外開 8000 port，container 對內開 80 port
+php:7.1-apache：使用 PHP 官方在 Docker Hub 上提供的 7.1-apache tag 的 image
 <pre>
-version: "3"
-
-services:
-  webserver:
-    build: 
-      context: ./bin/webserver
-    container_name: 'png-webserver'
-    restart: 'always'
-    ports:
-      - "80:80"
-      - "443:443"
-    links: 
-      - mysql
-    volumes: 
-      - ${DOCUMENT_ROOT-./www}:/var/www/html
-      - ${PHP_INI-./config/php/php.ini}:/usr/local/etc/php/php.ini
-      - ${VHOSTS_DIR-./config/vhosts}:/etc/apache2/sites-enabled
-      - ${LOG_DIR-./logs/apache2}:/var/log/apache2
-  mysql:
-    build: ./bin/mysql
-    container_name: 'png-mysql'
-    restart: 'always'
-    ports:
-      - "3306:3306"
-    volumes: 
-      - ${MYSQL_DATA_DIR-./data/mysql}:/var/lib/mysql
-      - ${MYSQL_LOG_DIR-./logs/mysql}:/var/log/mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: tiger
-      MYSQL_DATABASE: png
-      MYSQL_USER: png
-      MYSQL_PASSWORD: png
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: 'png-phpmyadmin'
-    links:
-      - mysql
-    environment:
-      PMA_HOST: mysql
-      PMA_PORT: 3306
-    ports:
-      - '8080:80'
-    volumes: 
-      - /sessions
-  redis:
-    container_name: 'png-redis'
-    image: redis:latest
-    ports:
-      - "6379:6379"
-
-  redmine:
-    image: redmine
-    restart: always
-    ports:
-      - 8080:3000
-    environment:
-      REDMINE_DB_MYSQL: db
-      REDMINE_DB_PASSWORD: example
-      REDMINE_SECRET_KEY_BASE: supersecretkey
-
-  db:
-    image: mysql:5.7
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: example
-      MYSQL_DATABASE: redmine
-
+$ docker run --name my-php-apache -d -p 8000:80 php:7.1-apache
+08e5975c8a279087db637782181f458cad2a10d5086454b418301de387c1ceb8
 </pre>
