@@ -56,6 +56,8 @@ root@08e5975c8a27:/var/www/html#
 </pre>
 
 接著就在 Apache web server 的根目錄 /var/www/html 下新增 index.php
+
+
 `$ echo "<?php phpinfo(); ?>" > index.php`
 `$ cat index.php`
 `<?php phpinfo(); ?>`
