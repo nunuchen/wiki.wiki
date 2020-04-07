@@ -40,6 +40,9 @@ ens33   Link encap:Ethernet  HWaddr 00:0c:29:89:a0:57
 
 查看服務頁面顯示 403 錯誤
 開啟瀏覽器並輸入網址 [ip-address]:8000 (Port 是剛剛建立 container 時設定的)，會發現出現 403 錯誤，原因是因為我們還沒在 Apache web server 的根目錄 /var/www/html 下放首頁 index.php 或 index.html：
+
+
+
 ![](https://i.imgur.com/SsdyPXI.png)
 
 # 進入 container 新增 index.html
