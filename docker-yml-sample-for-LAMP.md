@@ -21,3 +21,22 @@ CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS
 08e5975c8a27   php:7.1-apache   "docker-php-entryp..."   11 seconds ago   Up 10 seconds   0.0.0.0:8000->80/tcp   my-php-apache
 </pre>
 
+查詢主機的 IP 位址
+接著是查詢主機的 IP 位址，如果是 Linux 或 masOS 可使用 ifconfig 指令，如果是 Windows 則是使用 ipconfig 指令
+
+<pre>
+$ ifconfig
+...
+ens33   Link encap:Ethernet  HWaddr 00:0c:29:89:a0:57
+        inet addr:192.168.191.130  Bcast:192.168.191.255  Mask:255.255.255.0
+        inet6 addr: fe38::ec00:21cf:ce7f:1e8d/64 Scope:Link
+        UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+        RX packets:131354 errors:0 dropped:0 overruns:0 frame:0
+        TX packets:19549 errors:0 dropped:0 overruns:0 carrier:0
+        collisions:0 txqueuelen:1000
+        RX bytes:190319852 (190.3 MB)  TX bytes:1769853 (1.7 MB)
+...
+</pre>
+
+查看服務頁面顯示 403 錯誤
+開啟瀏覽器並輸入網址 [ip-address]:8000 (Port 是剛剛建立 container 時設定的)，會發現出現 403 錯誤，原因是因為我們還沒在 Apache web server 的根目錄 /var/www/html 下放首頁 index.php 或 index.html：
