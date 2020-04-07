@@ -41,3 +41,13 @@ ens33   Link encap:Ethernet  HWaddr 00:0c:29:89:a0:57
 查看服務頁面顯示 403 錯誤
 開啟瀏覽器並輸入網址 [ip-address]:8000 (Port 是剛剛建立 container 時設定的)，會發現出現 403 錯誤，原因是因為我們還沒在 Apache web server 的根目錄 /var/www/html 下放首頁 index.php 或 index.html：
 ![](https://i.imgur.com/SsdyPXI.png)
+
+進入 container 新增 index.html
+所以接著要使用 docker exec 指令進入 container 來新增 index.php (在外部向執行中的 container 內部下指令，此時會呼叫 Container 內部的 shell 程式來執行你下的指令)
+
+成功進入 container 後可以看到預設工作目錄就是 /var/www/html，這是因為官方在 image 上已經設定好了 (在 Dockerfile 中設定的 WORKDIR /var/www/html，詳情請參考官方提供的 Dockerfile )
+
+<pre>
+$ docker exec -it my-php-apache bash
+root@08e5975c8a27:/var/www/html#
+</pre>
