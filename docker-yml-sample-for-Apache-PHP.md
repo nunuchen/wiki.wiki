@@ -66,3 +66,21 @@ root@08e5975c8a27:/var/www/html#
 <pre>
 $ exit
 </pre>
+
+
+代表PHP可以正確執行，但是實際將專案放入資料夾中會發現，確實可執行但是少了許多的PHP 以及apache 的extension
+所以，我們必須開始著手把缺少的extension加入到image中才可以讓專案正常的跑起來，接下來的範例將舉例把pdo mysql_pdo mysql mysql_li 這些extension以及apache urlrewrite mode加入到image中
+
+重新打包docker image
+首先，需要準備一個名為Dockerfile的文字檔，內容描述要在哪個image中加入哪些指令，舉例來說我們在/var/docker/ 這個資料夾中加入Dockerfile檔案，內容如下
+<pre>
+`FROM php:5.6-apache`
+`RUN docker-php-ext-install mysqli pdo pdo_mysql mysql`
+`RUN a2enmod rewrite`
+</pre>
+FROM 表示要以哪個docker image為基礎重新包中
+RUN docker-php-install 表示要加入的php extension
+RUN a2enmod rewrite 表示開啟apache的 url rewrite功能
+檔案存檔後接下來透過終端機切換到這個檔案的目錄
+
+`cd /var/docker/`
