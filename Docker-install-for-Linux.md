@@ -47,9 +47,9 @@ $ sudo apt-get remove docker docker-engine docker.io containerd runc
 更新apt包索引：
 <pre>
 $ sudo apt-get update
-<pre>
-安裝軟件包以允許apt通過HTTPS使用存儲庫：
 </pre>
+安裝軟件包以允許apt通過HTTPS使用存儲庫：
+<pre>
 $ sudo apt-get install \
     apt-transport-https \
     ca-certificates \
