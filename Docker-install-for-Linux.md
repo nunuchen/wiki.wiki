@@ -1,14 +1,11 @@
-獲取Docker Engine-Ubuntu社區
-預計閱讀時間： 12分鐘
 要開始在Ubuntu上使用Docker Engine-社區，請確保您 滿足前提條件，然後 安裝Docker。
 
-前提條件
+# 前提條件
 Docker EE客戶
 要安裝Docker企業版（Docker EE），請轉到 獲取適用於Ubuntu的Docker EE， 而不是本主題。
-
 要了解有關Docker EE的更多信息，請參閱 Docker Enterprise Edition。
 
-操作系統要求
+# 操作系統要求
 要安裝Docker Engine-Community，您需要以下Ubuntu版本之一的64位版本：
 
 義安19.10
@@ -16,10 +13,11 @@ Docker EE客戶
 Xenial 16.04（LTS）
 泊塢窗引擎-社區支持上x86_64（或amd64）armhf，arm64，s390x （IBM Z），和ppc64le（IBM的Power）架構。
 
-卸載舊版本
+# 卸載舊版本
 泊塢窗的舊版本被稱為docker，docker.io或docker-engine。如果已安裝，請卸載它們：
-
+<pre>
 $ sudo apt-get remove docker docker-engine docker.io containerd runc
+</pre>
 如果apt-get報告未安裝這些軟件包，則可以。
 
 的內容（/var/lib/docker/包括圖像，容器，捲和網絡）被保留。現在稱為Docker Engine-Community軟件包docker-ce。
@@ -27,20 +25,17 @@ $ sudo apt-get remove docker docker-engine docker.io containerd runc
 支持的存儲驅動程序
 泊塢窗引擎-在Ubuntu社區的支持overlay2，aufs和btrfs存儲驅動程序。
 
-注意：在Docker Engine-Enterprise中，btrfs僅在SLES上受支持。有關更多詳細信息，請參見btrfs上的文檔 。
+_注意：在Docker Engine-Enterprise中，btrfs僅在SLES上受支持。有關更多詳細信息，請參見btrfs上的文檔 。_
 
 對於Linux內核版本4和更高版本上的新安裝，overlay2 受支持，並且優於aufs。Docker Engine-社區overlay2 默認使用存儲驅動程序。如果需要使用aufs，則需要手動配置。見aufs
 
-安裝Docker引擎-社區
+# 安裝Docker引擎-社區
 您可以根據需要以不同的方式安裝Docker Engine-Community：
-
 大多數用戶會 設置Docker的存儲庫並從中進行安裝，以簡化安裝和升級任務。這是推薦的方法。
-
 一些用戶下載並手動安裝 DEB軟件包， 並完全手動管理升級。這在諸如在無法訪問互聯網的空白系統上安裝Docker的情況下很有用。
-
 在測試和開發環境中，一些用戶選擇使用自動 便利腳本來安裝Docker。
 
-使用存儲庫安裝
+# 使用存儲庫安裝
 在新主機上首次安裝Docker Engine-Community之前，需要設置Docker存儲庫。之後，您可以從存儲庫安裝和更新Docker。
 
 設置存儲庫
@@ -74,12 +69,6 @@ sub   rsa4096 2017-02-22 [S]
 使用以下命令來設置穩定的存儲庫。要添加 每晚或測試存儲庫，請在以下命令中的單詞後面添加nightly或test（或兩者）stable。了解每晚和測試頻道。
 
 注意：下面的lsb_release -cs子命令返回Ubuntu發行版的名稱，例如xenial。有時，在Linux Mint等發行版中，您可能需要更改$(lsb_release -cs) 為父Ubuntu發行版。例如，如果您使用 Linux Mint Tessa，則可以使用bionic。Docker不對未經測試和不受支持的Ubuntu發行版提供任何保證。
-
-x86_64 / amd64
-臂架
-臂64
-ppc64le（IBM Power）
-s390x（IBM Z）
 <pre>
 $ sudo add-apt-repository \
    "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
@@ -88,18 +77,18 @@ $ sudo add-apt-repository \
 </pre>
 安裝DOCKER ENGINE-社區
 更新apt包索引。
-
 <pre>
 $ sudo apt-get update
 </pre>
 安裝最新版本的Docker Engine-Community和containerd，或者轉到下一步安裝特定版本：
-
 <pre>
 $ sudo apt-get install docker-ce docker-ce-cli containerd.io
 </pre>
-有多個Docker存儲庫嗎？
 
-如果您啟用了多個Docker存儲庫，則在未在apt-get installor apt-get update命令中指定版本的情況下進行安裝或更新將始終安裝可能的最高版本，這可能不適合您的穩定性需求。
+
+# 有多個Docker存儲庫嗎？
+
+如果您啟用了多個Docker存儲庫，則在未在apt-get install or apt-get update命令中指定版本的情況下進行安裝或更新將始終安裝可能的最高版本，這可能不適合您的穩定性需求。
 
 要安裝特定版本的Docker Engine-Community，請在存儲庫中列出可用版本，然後選擇並安裝：
 
