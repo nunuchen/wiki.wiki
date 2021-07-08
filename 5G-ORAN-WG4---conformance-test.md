@@ -1,4 +1,4 @@
-## Test Configuration ## 
+## ## Test Configuration ## 
 本文檔中描述的一致性測試需要具有特定功能的測試設備來支持每個協議的測試，包括 M-Plane、U-Plane、C-Plane 和 S-Plane。此外，測試定義了測試設備和被測設備之間的特定連接。本節從高層次描述了測試設備要求。詳細信息包含在每個測試中。
 正如範圍段落的介紹中所指出的，M-Plane、C-Plane 和 U-Plane 一致性測試的初始重點是 O-RU。除了 O-RU 的 S 平面測試之外，2.00 版及更高版本還包括 O-DU 的 S 平面測試。下面的初始測試配置描述側重於測試 O-RU 所需的測試設備和配置。 S-Plane 的 O-DU 測試配置描述包含在本文檔的 S-Plane 部分。
 ##2.1	Test Configuration for O-RU as the Device Under Test## 
